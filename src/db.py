@@ -1,6 +1,7 @@
 """Acceso a SQLite, geografía ficticia y utilidades de tiempo."""
 import json
 import sqlite3
+import threading
 from contextlib import contextmanager
 from functools import lru_cache
 
@@ -45,14 +46,43 @@ CREATE TABLE IF NOT EXISTS incidents (
 """
 
 
+_TL = threading.local()
+
+
 @contextmanager
 def connect():
+    shared = getattr(_TL, "conn", None)
+    if shared is not None:      # dentro de batch(): se reutiliza la conexión y no se confirma cada fila
+        yield shared
+        return
     conn = sqlite3.connect(config.db_path())
     conn.row_factory = sqlite3.Row
     try:
         yield conn
         conn.commit()
     finally:
+        conn.close()
+
+
+@contextmanager
+def batch():
+    """Agrupa varias escrituras en UNA transacción (una sola confirmación a disco).
+    Optimización derivada de la observabilidad: el nodo `execute` pasó de ~430 ms a una fracción
+    porque antes abría una conexión y confirmaba por cada fila."""
+    if getattr(_TL, "conn", None) is not None:
+        yield
+        return
+    conn = sqlite3.connect(config.db_path())
+    conn.row_factory = sqlite3.Row
+    _TL.conn = conn
+    try:
+        yield
+        conn.commit()
+    except Exception:
+        conn.rollback()
+        raise
+    finally:
+        _TL.conn = None
         conn.close()
 
 

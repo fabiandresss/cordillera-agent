@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Observabilidad del agente</title>
+<style>
+:root{--bg:#f6f7fb;--card:#fff;--ink:#16181d;--mut:#6b7280;--line:#e5e7eb;--ac:#4f46e5;--ac2:#f59e0b;--ok:#10b981;--bad:#ef4444}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0f1117;--card:#181b23;--ink:#eceef3;--mut:#9aa3b2;--line:#2a2f3a}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 system-ui,Segoe UI,Roboto,sans-serif}
+header{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding:18px 24px;border-bottom:1px solid var(--line);background:var(--card)}
+h1{font-size:18px;margin:0}h2{font-size:14px;margin:0 0 10px}
+.sub{color:var(--mut);font-size:12px}
+main{max-width:1200px;margin:0 auto;padding:16px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
+.kpi b{display:block;font-size:26px;letter-spacing:-.5px}.kpi span{color:var(--mut);font-size:12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:12px;margin-bottom:16px}
+canvas{max-height:260px}
+select,button{font:inherit;padding:6px 10px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+button{cursor:pointer}
+table{width:100%;border-collapse:collapse;font-size:12px}th,td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:left}
+th{color:var(--mut);font-weight:600}tr.cl{cursor:pointer}tr.cl:hover{background:rgba(79,70,229,.07)}
+.tag{display:inline-block;padding:1px 8px;border-radius:99px;font-size:11px;background:rgba(79,70,229,.12);color:var(--ac)}
+.tag.ok{background:rgba(16,185,129,.14);color:var(--ok)}.tag.bad{background:rgba(239,68,68,.14);color:var(--bad)}.tag.warn{background:rgba(245,158,11,.16);color:#b45309}
+.conf td{text-align:center;font-weight:600}.wrap{overflow-x:auto}
+.note{color:var(--mut);font-size:12px;margin-top:8px}
+@media (max-width:600px){header{padding:14px 16px}main{padding:12px}}
+</style>
+</head>
+<body>
+<header>
+  <div><h1>Observabilidad · Agente de despacho Cordillera</h1>
+  <div class="sub" id="meta">Cargando…</div></div>
+  <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+    <span id="lf" class="tag warn">Langfuse: …</span>
+    <label class="sub">Corrida <select id="run"></select></label>
+    <button id="refresh">Actualizar</button>
+  </div>
+</header>
+<main>
+  <div class="kpis" id="kpis"></div>
+  <div class="grid">
+    <div class="card"><h2>Latencia media por nodo (ms)</h2><canvas id="cNodos"></canvas><div class="note" id="nNodos"></div></div>
+    <div class="card"><h2>Precisión por tipo de variabilidad</h2><canvas id="cGrupos"></canvas></div>
+    <div class="card"><h2>Antes vs. después de optimizar (ms por nodo)</h2><canvas id="cComp"></canvas><div class="note" id="nComp"></div></div>
+    <div class="card"><h2>Jornada prolongada: latencia y memoria</h2><canvas id="cLarga"></canvas></div>
+  </div>
+  <div class="grid">
+    <div class="card"><h2>Matriz de confusión (esperado → obtenido)</h2><div class="wrap" id="conf"></div></div>
+    <div class="card"><h2>Seguridad y robustez</h2><div id="seg"></div></div>
+  </div>
+  <div class="card" style="margin-bottom:16px"><h2>Hallazgos de la evaluación</h2><div class="wrap" id="hall"></div></div>
+  <div class="card"><h2>Trazas en vivo (últimas 15)</h2><div class="wrap"><table id="tr"></table></div>
+    <div class="note" id="detalle">Haz clic en una fila para ver el tiempo por nodo.</div></div>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+let DATA=null,charts={};
+function chart(id,cfg){charts[id]?.destroy();if(!window.Chart){$(id).replaceWith(Object.assign(document.createElement('div'),{className:'note',textContent:'Chart.js no se pudo cargar (¿sin internet?)'}));return;}
+  charts[id]=new Chart($(id),cfg)}
+const pct=v=>v==null?'–':(v*100).toFixed(1)+'%';
+async function load(){
+  const r=await fetch('/api/observability');DATA=await r.json();
+  const keys=Object.keys(DATA.evaluaciones);
+  const sel=$('run');const cur=sel.value;sel.innerHTML='';
+  keys.forEach(k=>sel.add(new Option(k==='antes'?'antes (línea base)':k==='rules'?'reglas (optimizado)':k,k)));
+  sel.value=keys.includes(cur)?cur:(keys.includes('rules')?'rules':keys[0]);
+  const lf=$('lf');lf.textContent=DATA.langfuse.activo?'Langfuse: activo':'Langfuse: sin claves (solo trazas locales)';
+  lf.className='tag '+(DATA.langfuse.activo?'ok':'warn');
+  render();
+}
+function render(){
+  const e=DATA.evaluaciones[$('run').value];
+  if(!e){$('kpis').innerHTML='<div class="card">Aún no hay evaluaciones. Ejecuta <code>python scripts/evaluar_observabilidad.py</code>.</div>';traces();return}
+  $('meta').textContent=`${e.n_eventos} eventos · proveedor ${e.proveedor} · embeddings ${e.embeddings} · ${e.fecha} · ${DATA.total_traces} trazas en vivo`;
+  const L=e.latencia,P=e.precision,E=e.errores,C=e.consistencia;
+  const K=[[pct(P.accuracy_tipo),'Precisión (tipo de evento)'],[P.macro_f1.toFixed(3),'F1 macro'],[pct(P.accuracy_entidades),'Precisión de entidades'],
+    [pct(C.clasificacion_media),'Consistencia (clasificación)'],[pct(C.plan_identico_media),'Consistencia (plan idéntico)'],
+    [L.p50_ms+' ms','Latencia p50'],[L.p95_ms+' ms','Latencia p95'],[pct(E.tasa_error),'Tasa de error'],[pct(E.tasa_escalamiento),'Escalamiento al supervisor'],
+    [e.recursos.rss_mb_max+' MB','RAM máxima']];
+  $('kpis').innerHTML=K.map(k=>`<div class="card kpi"><b>${esc(k[0])}</b><span>${esc(k[1])}</span></div>`).join('');
+  const ac=css('--ac'),ac2=css('--ac2'),mut=css('--mut'),line=css('--line');
+  Chart.defaults.color=mut;Chart.defaults.borderColor=line;
+  const nodos=Object.entries(L.por_nodo).sort((a,b)=>b[1].media_ms-a[1].media_ms);
+  chart('cNodos',{type:'bar',data:{labels:nodos.map(n=>n[0]),datasets:[{label:'media (ms)',data:nodos.map(n=>n[1].media_ms),backgroundColor:ac},{label:'p95 (ms)',data:nodos.map(n=>n[1].p95_ms),backgroundColor:ac2}]},options:{indexAxis:'y',plugins:{legend:{position:'bottom'}}}});
+  const tot=nodos.reduce((s,n)=>s+n[1].media_ms*n[1].n,0),top=nodos[0];
+  $('nNodos').textContent=top?`Mayor costo: ${top[0]} (${(100*top[1].media_ms*top[1].n/tot).toFixed(0)}% del tiempo de nodos).`:'';
+  const gr=Object.entries(P.por_grupo);
+  chart('cGrupos',{type:'bar',data:{labels:gr.map(g=>`${g[0]} (${g[1].n})`),datasets:[{label:'accuracy tipo (%)',data:gr.map(g=>g[1].accuracy_tipo*100),backgroundColor:gr.map(g=>g[1].accuracy_tipo>=.9?css('--ok'):ac2)}]},options:{scales:{y:{min:0,max:100}},plugins:{legend:{display:false}}}});
+  const A=DATA.evaluaciones.antes;
+  if(A&&$('run').value!=='antes'){
+    const ks=[...new Set([...Object.keys(A.latencia.por_nodo),...Object.keys(L.por_nodo)])];
+    chart('cComp',{type:'bar',data:{labels:ks,datasets:[{label:'antes',data:ks.map(k=>A.latencia.por_nodo[k]?.media_ms??0),backgroundColor:ac2},{label:'después',data:ks.map(k=>L.por_nodo[k]?.media_ms??0),backgroundColor:ac}]},options:{plugins:{legend:{position:'bottom'}},scales:{x:{ticks:{maxRotation:60}}}}});
+    $('nComp').textContent=`p50 total: ${A.latencia.p50_ms} ms → ${L.p50_ms} ms · p95: ${A.latencia.p95_ms} ms → ${L.p95_ms} ms. Accuracy: ${pct(A.precision.accuracy_tipo)} → ${pct(P.accuracy_tipo)}.`;
+  }else{charts.cComp?.destroy();$('nComp').textContent='Selecciona una corrida posterior a la línea base para comparar.'}
+  const s=e.jornada_prolongada.serie;
+  chart('cLarga',{type:'line',data:{labels:s.map(x=>x.i),datasets:[{label:'latencia (ms)',data:s.map(x=>x.latencia_ms),borderColor:ac,yAxisID:'y'},{label:'RAM (MB)',data:s.map(x=>x.rss_mb),borderColor:ac2,yAxisID:'y1'}]},options:{scales:{y:{position:'left'},y1:{position:'right',grid:{drawOnChartArea:false}}},plugins:{legend:{position:'bottom'}}}});
+  const T=Object.keys(P.confusion);let mx=1;T.forEach(a=>T.forEach(b=>mx=Math.max(mx,P.confusion[a][b])));
+  $('conf').innerHTML='<table class="conf"><tr><th></th>'+T.map(t=>`<th>${esc(t)}</th>`).join('')+'</tr>'+T.map(a=>`<tr><th>${esc(a)}</th>`+T.map(b=>{const v=P.confusion[a][b];return `<td style="background:rgba(79,70,229,${(v/mx*.55).toFixed(2)})">${v}</td>`}).join('')+'</tr>').join('')+'</table>';
+  $('seg').innerHTML=`<p>Inyección de instrucciones detectada: <span class="tag ${E.inyeccion_detectada>=1?'ok':'bad'}">${pct(E.inyeccion_detectada)}</span></p>
+  <p>Datos personales (correo, RUT, teléfono) detectados y enmascarados: <span class="tag ${E.pii_detectado>=1?'ok':'bad'}">${pct(E.pii_detectado)}</span></p>
+  <p>Eventos con ids inventados rechazados sin romper el flujo: <span class="tag ok">${pct(P.por_grupo.id_invalido?.accuracy_entidades)}</span></p>
+  <p>Eventos que terminaron en: ${Object.entries(E.resultados).map(([k,v])=>`<span class="tag">${esc(k)}: ${v}</span>`).join(' ')}</p>
+  <p>Reparaciones del plan: <span class="tag">${E.reparaciones_totales}</span></p>`;
+  const H=[...P.errores_de_clasificacion.map(f=>['Clasificación',f.grupo,f.texto,f.esperado,f.obtenido])];
+  (e.validacion_holdout?.fallos||[]).forEach(f=>H.push(['Validación (holdout)','holdout',f.texto,f.esperado,f.obtenido]));
+  $('hall').innerHTML=H.length?'<table><tr><th>Origen</th><th>Grupo</th><th>Evento</th><th>Esperado</th><th>Obtenido</th></tr>'+H.map(h=>'<tr>'+h.map(c=>`<td>${esc(c)}</td>`).join('')+'</tr>').join('')+'</table>'
+   +(e.validacion_holdout?`<div class="note">Validación con eventos no usados para ajustar reglas: ${pct(e.validacion_holdout.accuracy)} (${e.validacion_holdout.n} eventos).</div>`:''):'<div class="note">Sin errores de clasificación en esta corrida.</div>';
+  traces();
+}
+function traces(){
+  const t=DATA.traces.slice(-15).reverse();
+  $('tr').innerHTML='<tr><th>Hora</th><th>Evento</th><th>Tipo</th><th>Resultado</th><th>ms</th><th>LLM</th><th>Banderas</th></tr>'+
+   (t.length?t.map((r,i)=>`<tr class="cl" data-i="${i}"><td>${esc(r.ts?.slice(11))}</td><td>${esc(r.evento)}</td><td>${esc(r.tipo)}</td><td><span class="tag ${r.resultado==='ok'?'ok':r.resultado==='escalated'?'warn':''}">${esc(r.resultado)}</span></td><td>${r.latencia_ms}</td><td>${r.llm_llamadas}</td><td>${(r.banderas||[]).map(b=>`<span class="tag bad">${esc(b)}</span>`).join(' ')}</td></tr>`).join(''):'<tr><td colspan=7>Sin trazas aún: envía eventos desde el panel principal.</td></tr>');
+  document.querySelectorAll('tr.cl').forEach(tr=>tr.onclick=()=>{const r=t[+tr.dataset.i];
+    $('detalle').textContent='Nodos (ms): '+Object.entries(r.nodos_ms).map(([k,v])=>`${k} ${v}`).join(' · ')+(r.errores?.length?' · ERRORES: '+r.errores.map(x=>x.error).join(', '):'')});
+}
+$('refresh').onclick=load;$('run').onchange=render;load();setInterval(()=>{fetch('/api/observability').then(r=>r.json()).then(d=>{DATA=d;traces()})},8000);
+</script>
+</body>
+</html>

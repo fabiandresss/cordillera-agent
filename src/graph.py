@@ -255,12 +255,13 @@ def escalate_partial(state: AgentState) -> dict:
 
 def execute_node(state: AgentState) -> dict:
     plan = Plan.from_dict(state["plan"])
-    write.cancel_planned_assignments()
     errors = []
-    for tid, stops in plan.by_truck().items():
-        r = write.assign_orders(tid, [s.order_id for s in stops], [s.eta for s in stops])
-        if not r["ok"]:
-            errors.append(r["error"])
+    with db.batch():   # una sola transacción para todo el plan (antes: una confirmación por fila)
+        write.cancel_planned_assignments()
+        for tid, stops in plan.by_truck().items():
+            r = write.assign_orders(tid, [s.order_id for s in stops], [s.eta for s in stops])
+            if not r["ok"]:
+                errors.append(r["error"])
     sheets = [write.write_route_sheet(t["id"]) for t in db.rows("SELECT id FROM trucks ORDER BY id")]
     msg = f"📝 Plan ejecutado: {len(plan.stops)} asignaciones y {len(sheets)} hojas de ruta generadas"
     if errors:

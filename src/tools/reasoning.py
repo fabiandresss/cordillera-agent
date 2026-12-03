@@ -26,7 +26,8 @@ class EventClassification(BaseModel):
 
 
 KEYWORDS: list[tuple[str, str]] = [
-    ("averia", r"aver[ií]|falla|pana\b|no arranca|se detuvo|choc|pinch|descompu|accident|sobrecalent"),
+    ("averia", r"aver[ií]|falla|cami[oó]n(?:\s*(?:n[°ºo.]*\s*)?\d+)?\s+fall[oó]\b|pana\b|no arranca|se detuvo|"
+               r"choc|choqu|pinch|descompu|accident|sobrecalent"),
     ("entrega_fallida", r"ausente|no se pudo|nadie|rechaz|no recib|direcci[oó]n incorrecta|fallid|cerrado|no (?:lo )?encontr"),
     ("vip_urgente", r"\bvip\b|urgent|urgencia|lo antes posible|adelantar|prioridad|cuanto antes"),
     ("nuevo_dia", r"inicio de (?:la )?jornada|nuevo d[ií]a|planificar el d[ií]a|comenzar la jornada|arranque del d[ií]a"),

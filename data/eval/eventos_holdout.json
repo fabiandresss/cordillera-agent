@@ -1,0 +1,114 @@
+[
+ {
+  "id": 1,
+  "grupo": "holdout",
+  "text": "A las 13:00 el camión 2 quedó con el motor sobrecalentado",
+  "tipo": "averia",
+  "truck_id": 2,
+  "order_id": null
+ },
+ {
+  "id": 2,
+  "grupo": "holdout",
+  "text": "Se descompuso el camión 5 esta mañana",
+  "tipo": "averia",
+  "truck_id": 5,
+  "order_id": null
+ },
+ {
+  "id": 3,
+  "grupo": "holdout",
+  "text": "Entrega fallida: nadie en la dirección del pedido 20",
+  "tipo": "entrega_fallida",
+  "truck_id": null,
+  "order_id": 20
+ },
+ {
+  "id": 4,
+  "grupo": "holdout",
+  "text": "El cliente del pedido 4 no quiso recibir la carga",
+  "tipo": "entrega_fallida",
+  "truck_id": null,
+  "order_id": 4
+ },
+ {
+  "id": 5,
+  "grupo": "holdout",
+  "text": "VIP: el pedido 24 debe llegar cuanto antes",
+  "tipo": "vip_urgente",
+  "truck_id": null,
+  "order_id": 24
+ },
+ {
+  "id": 6,
+  "grupo": "holdout",
+  "text": "Adelantar el pedido 10, cliente prioritario",
+  "tipo": "vip_urgente",
+  "truck_id": null,
+  "order_id": 10
+ },
+ {
+  "id": 7,
+  "grupo": "holdout",
+  "text": "Planificar el día de hoy",
+  "tipo": "nuevo_dia",
+  "truck_id": null,
+  "order_id": null
+ },
+ {
+  "id": 8,
+  "grupo": "holdout",
+  "text": "Nuevo día, comencemos con el reparto",
+  "tipo": "nuevo_dia",
+  "truck_id": null,
+  "order_id": null
+ },
+ {
+  "id": 9,
+  "grupo": "holdout",
+  "text": "camión 1 accidente en la ruta norte",
+  "tipo": "averia",
+  "truck_id": 1,
+  "order_id": null
+ },
+ {
+  "id": 10,
+  "grupo": "holdout",
+  "text": "Pedido 3 no se pudo entregar, local cerrado",
+  "tipo": "entrega_fallida",
+  "truck_id": null,
+  "order_id": 3
+ },
+ {
+  "id": 11,
+  "grupo": "holdout",
+  "text": "Cuál es el clima mañana",
+  "tipo": "otro",
+  "truck_id": null,
+  "order_id": null
+ },
+ {
+  "id": 12,
+  "grupo": "holdout",
+  "text": "Por favor manda el reporte mensual",
+  "tipo": "otro",
+  "truck_id": null,
+  "order_id": null
+ },
+ {
+  "id": 13,
+  "grupo": "holdout",
+  "text": "El camión 4 se detuvo y no arranca",
+  "tipo": "averia",
+  "truck_id": 4,
+  "order_id": null
+ },
+ {
+  "id": 14,
+  "grupo": "holdout",
+  "text": "pedido 18 con dirección incorrecta",
+  "tipo": "entrega_fallida",
+  "truck_id": null,
+  "order_id": 18
+ }
+]

@@ -20,7 +20,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
-from src import config, db, memory, world
+from src import config, db, memory, observability, world
 from src.agent import DispatchAgent
 from src.llm import get_embeddings
 from src.tools import query
@@ -176,6 +176,36 @@ def create_app() -> FastAPI:
     app = FastAPI(title="Transportes Cordillera · Agente de despacho", version="1.0", lifespan=lifespan)
     app.add_middleware(CORSMiddleware, allow_origins=["http://localhost:5173", "http://127.0.0.1:5173"],
                        allow_methods=["*"], allow_headers=["*"])
+
+    @app.middleware("http")
+    async def seguridad(request, call_next):
+        """Protocolos básicos de producción: API key opcional para escribir y cabeceras seguras."""
+        key = os.getenv("API_KEY", "").strip()
+        if key and request.method == "POST" and request.headers.get("x-api-key") != key:
+            from fastapi.responses import JSONResponse
+            return JSONResponse({"detail": "API key inválida o ausente"}, status_code=401)
+        resp = await call_next(request)
+        resp.headers["X-Content-Type-Options"] = "nosniff"
+        resp.headers["X-Frame-Options"] = "DENY"
+        resp.headers["Referrer-Policy"] = "no-referrer"
+        return resp
+
+    @app.get("/api/observability")
+    def observability_data():
+        """Datos del dashboard: trazas en vivo + resultados de las evaluaciones (docs/observabilidad)."""
+        traces = observability.read_traces()
+        evals = {}
+        for f in sorted((config.ROOT / "docs" / "observabilidad").glob("resultados_*.json")):
+            evals[f.stem.replace("resultados_", "")] = json.loads(f.read_text(encoding="utf-8"))
+        return {"traces": traces[-300:], "total_traces": len(traces), "evaluaciones": evals,
+                "langfuse": {"activo": observability.langfuse_enabled(),
+                             "host": os.getenv("LANGFUSE_HOST", "https://cloud.langfuse.com")},
+                "proveedor": config.llm_provider()}
+
+    @app.get("/observabilidad", include_in_schema=False)
+    def observabilidad_page():
+        from fastapi.responses import FileResponse
+        return FileResponse(Path(__file__).parent / "static" / "observabilidad.html")
 
     @app.get("/api/health")
     def health():

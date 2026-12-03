@@ -64,7 +64,7 @@ Linux/macOS: `python3 -m venv .venv && source .venv/bin/activate` y `cp .env.exa
 ```powershell
 python data/seed.py                              # (opcional) crea la BD sintética; la API lo hace sola al iniciar
 python -m uvicorn api.main:app --port 8000       # API + panel web en http://127.0.0.1:8000
-pytest -v                                        # 57 pruebas, sin red ni LLM
+pytest -v                                        # 72 pruebas, sin red ni LLM
 python scripts/generate_evidence.py              # regenera docs/evidencia/ (escenarios paso a paso)
 python scripts/make_diagrams.py                  # regenera los diagramas PNG (requiere matplotlib)
 ```
@@ -145,7 +145,26 @@ repositorio, conclusiones y reflexiones) se completan directamente en los archiv
 │   └── agent.py · state.py · db.py · config.py · world.py
 ├── api/             main.py (FastAPI: expone el agente y sirve el panel)
 ├── frontend/        React + Vite con el kit fintech-ui-react (src/pages, src/components, dist/)
-├── tests/           57 pruebas (unitarias, escenarios y API)
+├── tests/           72 pruebas (unitarias, escenarios y API)
 ├── scripts/         generate_evidence.py · make_diagrams.py · build_informe_duoc.py · build_presentacion.py
 └── docs/            diagramas · bocetos · evidencia · decisiones
 ```
+
+## 12. Observabilidad, trazabilidad y Langfuse (Evaluación Parcial 3)
+Cada evento deja una traza (latencia por nodo, resultado, errores, RAM/CPU, banderas de seguridad) en
+`outputs/observability/traces.jsonl`. El dashboard está en **http://127.0.0.1:8000/observabilidad** (con la API arriba).
+
+```powershell
+python scripts/evaluar_observabilidad.py                       # 46 eventos + validación + consistencia + jornada larga
+python scripts/evaluar_observabilidad.py --proveedor groq --etiqueta groq   # con LLM (requiere GROQ_API_KEY)
+pytest -v                                                      # incluye pruebas de observabilidad y seguridad
+```
+Resultados y gráficos en [docs/observabilidad/](docs/observabilidad/) · análisis en [docs/observabilidad.md](docs/observabilidad.md) ·
+protocolos de seguridad y ética en [docs/seguridad_etica.md](docs/seguridad_etica.md) · prompts en [docs/prompts.md](docs/prompts.md) ·
+boceto del dashboard en [docs/bocetos/boceto_dashboard_observabilidad.png](docs/bocetos/boceto_dashboard_observabilidad.png).
+
+**Langfuse en la nube (opcional):** crea un proyecto gratuito en https://cloud.langfuse.com, copia las claves a `.env`
+(`LANGFUSE_PUBLIC_KEY`, `LANGFUSE_SECRET_KEY`, `LANGFUSE_HOST`) y reinicia. Cada ejecución del grafo aparece como traza y
+la evaluación sube el *score* `tipo_correcto`. Sin claves, el sistema funciona igual con trazas locales.
+**Fuente externa del RAG:** `EXTERNAL_RAG=1` agrega el clima (Open-Meteo) al contexto de cada decisión.
+**Notebooks (Evaluación Final Transversal):** [notebooks/](notebooks/) (ejecutables en Google Colab).

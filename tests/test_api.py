@@ -69,3 +69,18 @@ def test_reset_reinicia_jornada(client):
     ov = client.post("/api/reset").json()
     assert ov["kpis"]["pending"] == 25 and ov["kpis"]["notifications"] == 0 and ov["history"] == []
     assert ov["last_result"] is None
+
+
+def test_api_key_opcional_protege_las_escrituras(client, monkeypatch):
+    monkeypatch.setenv("API_KEY", "secreta")
+    assert client.post("/api/events", json={"text": "Inicio de jornada"}).status_code == 401
+    ok = client.post("/api/events", json={"text": "Inicio de jornada"}, headers={"x-api-key": "secreta"})
+    assert ok.status_code == 200
+    assert client.get("/api/health").headers["x-content-type-options"] == "nosniff"
+
+
+def test_endpoint_de_observabilidad(client):
+    client.post("/api/events", json={"text": "Inicio de jornada"})
+    d = client.get("/api/observability").json()
+    assert d["total_traces"] >= 1 and "langfuse" in d and isinstance(d["evaluaciones"], dict)
+    assert client.get("/observabilidad").status_code == 200

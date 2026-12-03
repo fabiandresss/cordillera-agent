@@ -18,7 +18,7 @@ from . import config, db, memory, planner
 from .llm import get_llm
 from .planner import Plan
 from .state import AgentState
-from .tools import query, reasoning, write
+from .tools import external, query, reasoning, write
 
 log = logging.getLogger("cordillera.graph")
 
@@ -105,6 +105,10 @@ def retrieve_context(state: AgentState) -> dict:
             lines.append("📚 Memoria larga: sin incidentes suficientemente parecidos")
         if policies:
             lines.append(f"📖 Política aplicable: {policies[0]['metadata'].get('source')}")
+    if external.enabled():   # RAG con fuente externa: el clima enriquece el contexto de la decisión
+        w = external.get_weather()
+        lines.append(f"🌦️ Fuente externa ({w['source']}): {w['temp_c']} °C, lluvia {w['rain_mm']} mm, "
+                     f"viento {w['wind_kmh']} km/h → riesgo operativo {w['risk']}")
     return {"context": context, "policies": policies, "hint": hint, "log": lines}
 
 

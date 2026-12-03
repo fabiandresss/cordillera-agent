@@ -58,7 +58,7 @@ def body(doc):
              ["F1", "Promedio entre precisión y cobertura de una clase (1 es perfecto)."],
              ["Consistencia", "Que el mismo evento produzca la misma respuesta al repetirlo."],
              ["PII", "Datos personales (correo, RUT, teléfono)."],
-             ["Langfuse", "Plataforma en la nube para ver trazas de agentes de IA."]], [3.2, 13.3])
+             ["Langfuse", "Plataforma para ver trazas de agentes de IA (usamos la versión instalada en el PC)."]], [3.2, 13.3])
 
     w.h1("Desarrollo y explicación detallada")
     w.h2("Implementación de métricas de observabilidad")
@@ -93,9 +93,11 @@ def body(doc):
     w.h2("Dashboard de monitoreo")
     w.p("Hicimos un dashboard web propio (http://127.0.0.1:8000/observabilidad) con KPI, latencia por nodo, precisión por tipo de "
         "variabilidad, comparación antes/después, jornada prolongada, matriz de confusión, seguridad y las últimas trazas "
-        "(al hacer clic se ve el tiempo por nodo). Además dejamos integrada la plataforma Langfuse en la nube: con las claves en el "
-        "archivo .env cada ejecución del grafo se envía como traza y la evaluación sube un score por evento.", align="j")
+        "(al hacer clic se ve el tiempo por nodo). Además conectamos la plataforma Langfuse: con las claves en el "
+        "archivo .env cada ejecución del grafo se envía como traza y la evaluación sube un score por evento. Por ahora la corrimos "
+        "instalada en nuestro computador con Docker (versión de código abierto), no en la nube; para usar Langfuse Cloud solo se cambia LANGFUSE_HOST.", align="j")
     w.figure(IMG / "dashboard_resumen.jpg", 15.5, "Figura 2. Dashboard de observabilidad (KPI y gráficos principales).")
+    w.figure(IMG / "langfuse_traza_detalle.png", 12.5, "Figura 3. Traza de un evento en Langfuse (instalación local): cada nodo del grafo con su tiempo.")
 
     w.h2("Recomendaciones de mejora")
     w.table([

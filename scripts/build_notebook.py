@@ -141,8 +141,8 @@ plt.tight_layout(); plt.show()
 """)
 md("""
 Para repetir la medición completa (≈3 min): `!python scripts/evaluar_observabilidad.py --etiqueta nueva`.
-**Langfuse (nube):** con `LANGFUSE_PUBLIC_KEY`/`LANGFUSE_SECRET_KEY` en el entorno, cada ejecución del grafo se envía
-como traza a https://cloud.langfuse.com.
+**Langfuse:** con `LANGFUSE_PUBLIC_KEY`/`LANGFUSE_SECRET_KEY` en el entorno, cada ejecución del grafo se envía
+como traza a LANGFUSE_HOST (local con Docker o https://cloud.langfuse.com).
 """)
 md("## 9. Seguridad y uso responsable")
 code("""

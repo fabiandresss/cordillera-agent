@@ -41,10 +41,10 @@ d.panel(s, X0 + 8400000, 4600000, 8500000, 4600000, "Propuesta", [
 s = d.slide("Cómo observamos al agente",
             "[A] Explicar el flujo: el texto entra, se limpia y se enmascaran datos personales; el grafo de LangGraph corre con un callback que "
             "cronometra cada nodo; cada evento deja una línea en traces.jsonl y, si hay claves, se envía a Langfuse en la nube; el dashboard lee esas trazas. "
-            "Mencionar con honestidad que la conexión a Langfuse quedó implementada pero depende de las claves del equipo. 1 min.")
+            "Mencionar que Langfuse se corrió instalado en el PC con Docker, no en la nube. 1 min.")
 steps = [("1 Entrada segura", "Limpia el texto, enmascara correo/RUT/teléfono y marca posibles inyecciones."),
          ("2 Grafo LangGraph", "NodeTracer cronometra cada nodo, llamadas al LLM, tokens y errores."),
-         ("3 Trazas", "traces.jsonl por evento · Langfuse (nube, opcional) con score por evento."),
+         ("3 Trazas", "traces.jsonl por evento · Langfuse (local con Docker, opcional) con score por evento."),
          ("4 Dashboard", "KPI, latencia por nodo, precisión, comparación antes/después y trazas en vivo.")]
 for i, (h, t) in enumerate(steps):
     x = X0 + i * 4200000
@@ -140,13 +140,13 @@ d.panel(s, X0 + 8400000, 2400000, 8500000, 6800000, "Pendiente / riesgos", [
 # 10 · Autocrítica
 s = d.slide("Autocrítica y límites",
             "[A] Ser transparentes: las cifras son del modo reglas, sin LLM, con datos sintéticos y una muestra chica. "
-            "Langfuse quedó integrado en el código pero las capturas de la nube dependen de las claves del equipo. "
+            "Langfuse se usó instalado en el PC (Docker), no en Langfuse Cloud. "
             "Conclusiones y reflexiones personales: cada integrante las dice con sus palabras. 1 min.")
 d.panel(s, X0, 2400000, 8100000, 6800000, "Límites de la medición", [
     "Datos sintéticos y 60 eventos en total.", "Modo reglas: no se midió un LLM real.",
     "Consistencia de 100 % es de un sistema determinista.", "El conjunto de desarrollo se usó para corregir."], size=28)
 d.panel(s, X0 + 8400000, 2400000, 8500000, 6800000, "Próximos pasos", [
-    "Medir con Groq u Ollama y comparar corridas.", "Conectar Langfuse Cloud y mostrar sus trazas.",
+    "Medir con Groq u Ollama y comparar corridas.", "Pasar de Langfuse local a Langfuse Cloud.",
     "Ampliar el conjunto etiquetado.", "Implementar las mejoras priorizadas."], size=28)
 
 d.finish(ROOT / "docs" / "presentacion" / "Presentacion_EP3_Observabilidad.pptx",

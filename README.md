@@ -163,6 +163,8 @@ Resultados y gráficos en [docs/observabilidad/](docs/observabilidad/) · análi
 protocolos de seguridad y ética en [docs/seguridad_etica.md](docs/seguridad_etica.md) · prompts en [docs/prompts.md](docs/prompts.md) ·
 boceto del dashboard en [docs/bocetos/boceto_dashboard_observabilidad.png](docs/bocetos/boceto_dashboard_observabilidad.png).
 
+**Langfuse local (Docker):** bajar el `docker-compose.yml` oficial de https://github.com/langfuse/langfuse, definir `LANGFUSE_INIT_*` (proyecto, claves y usuario de prueba) en su `.env` y ejecutar `docker compose up -d`; luego usar `LANGFUSE_HOST=http://localhost:3000`. Así se corrió la evaluación (135 trazas de grafo).
+
 **Langfuse en la nube (opcional):** crea un proyecto gratuito en https://cloud.langfuse.com, copia las claves a `.env`
 (`LANGFUSE_PUBLIC_KEY`, `LANGFUSE_SECRET_KEY`, `LANGFUSE_HOST`) y reinicia. Cada ejecución del grafo aparece como traza y
 la evaluación sube el *score* `tipo_correcto`. Sin claves, el sistema funciona igual con trazas locales.

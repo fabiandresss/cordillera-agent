@@ -113,7 +113,7 @@ def body(doc):
         "En la validación apareció un fallo nuevo (\"no quiso recibir la carga\"), que dejamos como mejora: clasificador semántico validado por reglas, "
         "avisos asíncronos, Postgres + pgvector para varias bodegas, alertas por p95 y ampliar el conjunto de prueba.", align="j")
     w.figure(IMG / "comparacion_nodos.png", 10.5, "Figura 3. Latencia media por nodo antes y después de la optimización.")
-    w.figure(IMG / "dashboard_resumen.jpg", 14.0, "Figura 4. Dashboard de observabilidad (http://127.0.0.1:8000/observabilidad). Langfuse Cloud queda integrado y se activa con claves en .env.")
+    w.figure(IMG / "dashboard_resumen.jpg", 14.0, "Figura 4. Dashboard de observabilidad (http://127.0.0.1:8000/observabilidad). Las trazas también se ven en Langfuse (instalación local con Docker; la nube solo requiere cambiar LANGFUSE_HOST).")
     w.h2("4.3 Seguridad y uso responsable")
     w.p("Entrada limpiada y limitada a 500 caracteres; enmascarado de correo, RUT y teléfono antes del agente, de los logs y de Langfuse; "
         "detección de inyección de instrucciones; ids validados contra la base de datos; escalamiento humano ante dudas; API con clave opcional "

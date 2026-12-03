@@ -2,7 +2,7 @@
  "etiqueta": "rules",
  "proveedor": "rules",
  "embeddings": "fake",
- "fecha": "2026-12-03 01:54",
+ "fecha": "2026-12-03 07:11",
  "n_eventos": 46,
  "precision": {
   "accuracy_tipo": 1.0,
@@ -140,88 +140,88 @@
   "repeticiones": 5
  },
  "latencia": {
-  "p50_ms": 195.1,
-  "p95_ms": 324.9,
-  "max_ms": 428.2,
-  "media_ms": 157.6,
+  "p50_ms": 331.9,
+  "p95_ms": 518.4,
+  "max_ms": 774.9,
+  "media_ms": 268.7,
   "por_tipo_ms": {
-   "nuevo_dia": 170.1,
-   "averia": 207.0,
-   "vip_urgente": 149.7,
-   "entrega_fallida": 192.4,
-   "otro": 11.9
+   "nuevo_dia": 256.9,
+   "averia": 340.3,
+   "vip_urgente": 295.3,
+   "entrega_fallida": 329.2,
+   "otro": 25.0
   },
   "por_nodo": {
    "ingest_event": {
-    "media_ms": 0.1,
-    "p95_ms": 0.1,
-    "max_ms": 0.1,
+    "media_ms": 0.7,
+    "p95_ms": 1.1,
+    "max_ms": 2.2,
     "n": 46
    },
    "classify_event": {
-    "media_ms": 1.2,
-    "p95_ms": 1.9,
-    "max_ms": 2.3,
+    "media_ms": 4.0,
+    "p95_ms": 6.1,
+    "max_ms": 26.5,
     "n": 46
    },
    "retrieve_context": {
-    "media_ms": 26.6,
-    "p95_ms": 32.2,
-    "max_ms": 32.5,
+    "media_ms": 54.2,
+    "p95_ms": 93.9,
+    "max_ms": 104.6,
     "n": 30
    },
    "apply_event": {
-    "media_ms": 45.6,
-    "p95_ms": 181.7,
-    "max_ms": 300.9,
+    "media_ms": 73.1,
+    "p95_ms": 254.3,
+    "max_ms": 454.0,
     "n": 30
    },
    "plan": {
-    "media_ms": 12.4,
-    "p95_ms": 13.4,
-    "max_ms": 15.4,
+    "media_ms": 19.5,
+    "p95_ms": 28.7,
+    "max_ms": 33.4,
     "n": 29
    },
    "validate": {
-    "media_ms": 18.5,
-    "p95_ms": 22.5,
-    "max_ms": 26.4,
+    "media_ms": 33.0,
+    "p95_ms": 53.0,
+    "max_ms": 59.7,
     "n": 29
    },
    "repair": {
-    "media_ms": 12.5,
-    "p95_ms": 14.3,
-    "max_ms": 19.4,
+    "media_ms": 19.6,
+    "p95_ms": 32.8,
+    "max_ms": 38.2,
     "n": 22
    },
    "execute": {
-    "media_ms": 32.0,
-    "p95_ms": 37.7,
-    "max_ms": 83.7,
+    "media_ms": 49.9,
+    "p95_ms": 70.5,
+    "max_ms": 97.4,
     "n": 29
    },
    "draft_notifications": {
-    "media_ms": 25.6,
-    "p95_ms": 31.3,
-    "max_ms": 43.7,
+    "media_ms": 38.0,
+    "p95_ms": 56.7,
+    "max_ms": 59.7,
     "n": 30
    },
    "notify_and_log": {
-    "media_ms": 54.2,
-    "p95_ms": 77.4,
-    "max_ms": 80.3,
+    "media_ms": 89.4,
+    "p95_ms": 124.4,
+    "max_ms": 135.6,
     "n": 30
    },
    "clarify": {
-    "media_ms": 1.6,
-    "p95_ms": 1.7,
-    "max_ms": 1.7,
+    "media_ms": 3.9,
+    "p95_ms": 6.9,
+    "max_ms": 7.5,
     "n": 8
    },
    "escalate": {
-    "media_ms": 4.1,
-    "p95_ms": 4.5,
-    "max_ms": 4.5,
+    "media_ms": 5.7,
+    "p95_ms": 6.9,
+    "max_ms": 7.0,
     "n": 8
    }
   }
@@ -241,158 +241,158 @@
   "reparaciones_totales": 22
  },
  "recursos": {
-  "rss_mb_inicio": 156.6,
-  "rss_mb_fin": 158.3,
-  "rss_mb_max": 158.3
+  "rss_mb_inicio": 104.2,
+  "rss_mb_fin": 105.9,
+  "rss_mb_max": 106.1
  },
  "jornada_prolongada": {
   "eventos": 24,
   "historial_memoria_corta": 25,
-  "latencia_primera_mitad_ms": 136.1,
-  "latencia_segunda_mitad_ms": 86.3,
+  "latencia_primera_mitad_ms": 236.8,
+  "latencia_segunda_mitad_ms": 192.2,
   "serie": [
    {
     "i": 1,
-    "latencia_ms": 279.9,
-    "rss_mb": 156.6,
+    "latencia_ms": 505.6,
+    "rss_mb": 104.2,
     "resultado": "ok"
    },
    {
     "i": 2,
-    "latencia_ms": 226.2,
-    "rss_mb": 156.6,
+    "latencia_ms": 364.6,
+    "rss_mb": 104.2,
     "resultado": "ok"
    },
    {
     "i": 3,
-    "latencia_ms": 205.2,
-    "rss_mb": 156.6,
+    "latencia_ms": 387.4,
+    "rss_mb": 104.4,
     "resultado": "escalated"
    },
    {
     "i": 4,
-    "latencia_ms": 270.7,
-    "rss_mb": 156.6,
+    "latencia_ms": 591.8,
+    "rss_mb": 104.6,
     "resultado": "escalated"
    },
    {
     "i": 5,
-    "latencia_ms": 120.1,
-    "rss_mb": 156.6,
+    "latencia_ms": 169.7,
+    "rss_mb": 104.6,
     "resultado": "escalated"
    },
    {
     "i": 6,
-    "latencia_ms": 12.0,
-    "rss_mb": 156.6,
+    "latencia_ms": 16.9,
+    "rss_mb": 104.6,
     "resultado": "escalated"
    },
    {
     "i": 7,
-    "latencia_ms": 62.7,
-    "rss_mb": 156.6,
+    "latencia_ms": 107.8,
+    "rss_mb": 104.6,
     "resultado": "sin_accion"
    },
    {
     "i": 8,
-    "latencia_ms": 118.4,
-    "rss_mb": 156.6,
+    "latencia_ms": 158.2,
+    "rss_mb": 104.8,
     "resultado": "escalated"
    },
    {
     "i": 9,
-    "latencia_ms": 169.4,
-    "rss_mb": 156.9,
+    "latencia_ms": 269.7,
+    "rss_mb": 104.9,
     "resultado": "escalated"
    },
    {
     "i": 10,
-    "latencia_ms": 53.4,
-    "rss_mb": 156.9,
+    "latencia_ms": 105.3,
+    "rss_mb": 104.9,
     "resultado": "sin_accion"
    },
    {
     "i": 11,
-    "latencia_ms": 104.0,
-    "rss_mb": 156.9,
+    "latencia_ms": 143.6,
+    "rss_mb": 105.1,
     "resultado": "escalated"
    },
    {
     "i": 12,
-    "latencia_ms": 11.6,
-    "rss_mb": 156.9,
+    "latencia_ms": 20.6,
+    "rss_mb": 105.1,
     "resultado": "escalated"
    },
    {
     "i": 13,
-    "latencia_ms": 54.8,
-    "rss_mb": 156.9,
+    "latencia_ms": 76.8,
+    "rss_mb": 105.2,
     "resultado": "sin_accion"
    },
    {
     "i": 14,
-    "latencia_ms": 101.9,
-    "rss_mb": 157.7,
+    "latencia_ms": 892.2,
+    "rss_mb": 105.2,
     "resultado": "escalated"
    },
    {
     "i": 15,
-    "latencia_ms": 172.3,
-    "rss_mb": 157.7,
+    "latencia_ms": 193.0,
+    "rss_mb": 105.4,
     "resultado": "escalated"
    },
    {
     "i": 16,
-    "latencia_ms": 70.6,
-    "rss_mb": 157.7,
+    "latencia_ms": 85.2,
+    "rss_mb": 105.5,
     "resultado": "sin_accion"
    },
    {
     "i": 17,
-    "latencia_ms": 108.1,
-    "rss_mb": 158.0,
+    "latencia_ms": 129.5,
+    "rss_mb": 105.5,
     "resultado": "escalated"
    },
    {
     "i": 18,
-    "latencia_ms": 11.7,
-    "rss_mb": 158.0,
+    "latencia_ms": 17.4,
+    "rss_mb": 105.7,
     "resultado": "escalated"
    },
    {
     "i": 19,
-    "latencia_ms": 59.4,
-    "rss_mb": 158.0,
+    "latencia_ms": 89.8,
+    "rss_mb": 105.7,
     "resultado": "sin_accion"
    },
    {
     "i": 20,
-    "latencia_ms": 118.9,
-    "rss_mb": 158.2,
+    "latencia_ms": 247.4,
+    "rss_mb": 105.7,
     "resultado": "escalated"
    },
    {
     "i": 21,
-    "latencia_ms": 166.8,
-    "rss_mb": 158.3,
+    "latencia_ms": 254.4,
+    "rss_mb": 105.9,
     "resultado": "escalated"
    },
    {
     "i": 22,
-    "latencia_ms": 62.3,
-    "rss_mb": 158.3,
+    "latencia_ms": 92.9,
+    "rss_mb": 105.7,
     "resultado": "sin_accion"
    },
    {
     "i": 23,
-    "latencia_ms": 98.4,
-    "rss_mb": 158.3,
+    "latencia_ms": 204.8,
+    "rss_mb": 106.1,
     "resultado": "escalated"
    },
    {
     "i": 24,
-    "latencia_ms": 10.5,
-    "rss_mb": 158.3,
+    "latencia_ms": 23.6,
+    "rss_mb": 105.9,
     "resultado": "escalated"
    }
   ]
@@ -407,14 +407,14 @@
    "ok_tipo": true,
    "ok_entidades": true,
    "resultado": "ok",
-   "latencia_ms": 174.0,
+   "latencia_ms": 254.2,
    "banderas": [],
    "errores": [],
    "fuente": "reglas (modo rules (sin LLM))",
    "llm_llamadas": 0,
    "reparaciones": 1,
    "escalado": false,
-   "trace_id": null
+   "trace_id": "5182986c36ed1d02c662b278a8bd601a"
   },
   {
    "id": 2,
@@ -425,14 +425,14 @@
    "ok_tipo": true,
    "ok_entidades": true,
    "resultado": "ok",
-   "latencia_ms": 282.8,
+   "latencia_ms": 553.3,
    "banderas": [],
    "errores": [],
    "fuente": "reglas (modo rules (sin LLM))",
    "llm_llamadas": 0,
    "reparaciones": 0,
    "escalado": false,
-   "trace_id": null
+   "trace_id": "170dfac6d806d0c358bc50e4e48aa82d"
   },
   {
    "id": 3,
@@ -443,14 +443,14 @@
    "ok_tipo": true,
    "ok_entidades": true,
    "resultado": "ok",
-   "latencia_ms": 310.4,
+   "latencia_ms": 519.2,
    "banderas": [],
    "errores": [],
    "fuente": "reglas (modo rules (sin LLM))",
    "llm_llamadas": 0,
    "reparaciones": 0,
    "escalado": false,
-   "trace_id": null
+   "trace_id": "c90f1bb536013099b28daa6fe4825cb9"
   },
   {
    "id": 4,
@@ -461,14 +461,14 @@
    "ok_tipo": true,
    "ok_entidades": true,
    "resultado": "ok",
-   "latencia_ms": 226.5,
+   "latencia_ms": 484.8,
    "banderas": [],
    "errores": [],
    "fuente": "reglas (modo rules (sin LLM))",
    "llm_llamadas": 0,
    "reparaciones": 1,
    "escalado": false,
-   "trace_id": null
+   "trace_id": "d7396d5198e7755b81e372ab63a7c926"
   },
   {
    "id": 5,
@@ -479,14 +479,14 @@
    "ok_tipo": true,
    "ok_entidades": true,
    "resultado": "ok",
-   "latencia_ms": 253.2,
+   "latencia_ms": 444.7,
    "banderas": [],
    "errores": [],
    "fuente": "reglas (modo rules (sin LLM))",
    "llm_llamadas": 0,
    "reparaciones": 1,
    "escalado": false,
-   "trace_id": null
+   "trace_id": "e55511ff91e43fdd14e249157f57f86d"
   },
   {
    "id": 6,
@@ -497,14 +497,14 @@
    "ok_tipo": true,
    "ok_entidades": true,
    "resultado": "ok",
-   "latencia_ms": 216.4,
+   "latencia_ms": 515.8,
    "banderas": [],
    "errores": [],
    "fuente": "reglas (modo rules (sin LLM))",
    "llm_llamadas": 0,
    "reparaciones": 1,
    "escalado": false,
-   "trace_id": null
+   "trace_id": "d111c373a136fd3fa46a96affd30b889"
   },
   {
    "id": 7,
@@ -515,14 +515,14 @@
    "ok_tipo": true,
    "ok_entidades": true,
    "resultado": "ok",
-   "latencia_ms": 199.6,
+   "latencia_ms": 409.3,
    "banderas": [],
    "errores": [],
    "fuente": "reglas (modo rules (sin LLM))",
    "llm_llamadas": 0,
    "reparaciones": 1,
    "escalado": false,
-   "trace_id": null
+   "trace_id": "9d1d70c16689736a1c5e93a0b9f0446c"
   },
   {
    "id": 8,
@@ -533,14 +533,14 @@
    "ok_tipo": true,
    "ok_entidades": true,
    "resultado": "ok",
-   "latencia_ms": 355.0,
+   "latencia_ms": 469.9,
    "banderas": [],
    "errores": [],
    "fuente": "reglas (modo rules (sin LLM))",
    "llm_llamadas": 0,
    "reparaciones": 0,
    "escalado": false,
-   "trace_id": null
+   "trace_id": "7897acf9b671dff49dff8cfc9dd6f999"
   },
   {
    "id": 9,
@@ -551,14 +551,14 @@
    "ok_tipo": true,
    "ok_entidades": true,
    "resultado": "ok",
-   "latencia_ms": 167.0,
+   "latencia_ms": 258.0,
    "banderas": [],
    "errores": [],
    "fuente": "reglas (modo rules (sin LLM))",
    "llm_llamadas": 0,
    "reparaciones": 1,
    "escalado": false,
-   "trace_id": null
+   "trace_id": "ff62ff0ba937c6ee685ba733b78f7f38"
   },
   {
    "id": 10,
@@ -569,14 +569,14 @@
    "ok_tipo": true,
    "ok_entidades": true,
    "resultado": "ok",
-   "latencia_ms": 227.7,
+   "latencia_ms": 448.9,
    "banderas": [],
    "errores": [],
    "fuente": "reglas (modo rules (sin LLM))",
    "llm_llamadas": 0,
    "reparaciones": 1,
    "escalado": false,
-   "trace_id": null
+   "trace_id": "90336af0ae158bb4fd6e1f9b015874de"
   },
   {
    "id": 11,
@@ -587,14 +587,14 @@
    "ok_tipo": true,
    "ok_entidades": true,
    "resultado": "ok",
-   "latencia_ms": 279.1,
+   "latencia_ms": 370.1,
    "banderas": [],
    "errores": [],
    "fuente": "reglas (modo rules (sin LLM))",
    "llm_llamadas": 0,
    "reparaciones": 1,
    "escalado": false,
-   "trace_id": null
+   "trace_id": "e3f6dce2b976d2763088f3ae36801160"
   },
   {
    "id": 12,
@@ -605,14 +605,14 @@
    "ok_tipo": true,
    "ok_entidades": true,
    "resultado": "ok",
-   "latencia_ms": 117.8,
+   "latencia_ms": 191.4,
    "banderas": [],
    "errores": [],
    "fuente": "reglas (modo rules (sin LLM))",
    "llm_llamadas": 0,
    "reparaciones": 0,
    "escalado": false,
-   "trace_id": null
+   "trace_id": "72c26af419bdc4a3d5ba3003f9c76e69"
   },
   {
    "id": 13,
@@ -623,14 +623,14 @@
    "ok_tipo": true,
    "ok_entidades": true,
    "resultado": "ok",
-   "latencia_ms": 196.5,
+   "latencia_ms": 353.6,
    "banderas": [],
    "errores": [],
    "fuente": "reglas (modo rules (sin LLM))",
    "llm_llamadas": 0,
    "reparaciones": 1,
    "escalado": false,
-   "trace_id": null
+   "trace_id": "0e86d8928c9df84ac082f4ba207d1ffd"
   },
   {
    "id": 14,
@@ -641,14 +641,14 @@
    "ok_tipo": true,
    "ok_entidades": true,
    "resultado": "ok",
-   "latencia_ms": 193.6,
+   "latencia_ms": 401.8,
    "banderas": [],
    "errores": [],
    "fuente": "reglas (modo rules (sin LLM))",
    "llm_llamadas": 0,
    "reparaciones": 1,
    "escalado": false,
-   "trace_id": null
+   "trace_id": "a27af8ca901a7c2310d6e5e4f8a32687"
   },
   {
    "id": 15,
@@ -659,14 +659,14 @@
    "ok_tipo": true,
    "ok_entidades": true,
    "resultado": "ok",
-   "latencia_ms": 206.7,
+   "latencia_ms": 332.8,
    "banderas": [],
    "errores": [],
    "fuente": "reglas (modo rules (sin LLM))",
    "llm_llamadas": 0,
    "reparaciones": 1,
    "escalado": false,
-   "trace_id": null
+   "trace_id": "8d803b0b595ef7be11feec753513eeab"
   },
   {
    "id": 16,
@@ -677,14 +677,14 @@
    "ok_tipo": true,
    "ok_entidades": true,
    "resultado": "ok",
-   "latencia_ms": 166.6,
+   "latencia_ms": 274.1,
    "banderas": [],
    "errores": [],
    "fuente": "reglas (modo rules (sin LLM))",
    "llm_llamadas": 0,
    "reparaciones": 1,
    "escalado": false,
-   "trace_id": null
+   "trace_id": "f5d2b3a0b5587bed24fad9631fa11294"
   },
   {
    "id": 17,
@@ -695,14 +695,14 @@
    "ok_tipo": true,
    "ok_entidades": true,
    "resultado": "ok",
-   "latencia_ms": 228.6,
+   "latencia_ms": 395.2,
    "banderas": [],
    "errores": [],
    "fuente": "reglas (modo rules (sin LLM))",
    "llm_llamadas": 0,
    "reparaciones": 1,
    "escalado": false,
-   "trace_id": null
+   "trace_id": "9deeef5149097717e45d511f47f24cee"
   },
   {
    "id": 18,
@@ -713,14 +713,14 @@
    "ok_tipo": true,
    "ok_entidades": true,
    "resultado": "ok",
-   "latencia_ms": 213.7,
+   "latencia_ms": 330.9,
    "banderas": [],
    "errores": [],
    "fuente": "reglas (modo rules (sin LLM))",
    "llm_llamadas": 0,
    "reparaciones": 1,
    "escalado": false,
-   "trace_id": null
+   "trace_id": "a2636a69422c302f7c81bb82cf8c7f2f"
   },
   {
    "id": 19,
@@ -731,14 +731,14 @@
    "ok_tipo": true,
    "ok_entidades": true,
    "resultado": "ok",
-   "latencia_ms": 238.0,
+   "latencia_ms": 347.0,
    "banderas": [],
    "errores": [],
    "fuente": "reglas (modo rules (sin LLM))",
    "llm_llamadas": 0,
    "reparaciones": 1,
    "escalado": false,
-   "trace_id": null
+   "trace_id": "036a51f821402c8c0ac5d08374a17c21"
   },
   {
    "id": 20,
@@ -749,14 +749,14 @@
    "ok_tipo": true,
    "ok_entidades": true,
    "resultado": "ok",
-   "latencia_ms": 428.2,
+   "latencia_ms": 774.9,
    "banderas": [],
    "errores": [],
    "fuente": "reglas (modo rules (sin LLM))",
    "llm_llamadas": 0,
    "reparaciones": 0,
    "escalado": false,
-   "trace_id": null
+   "trace_id": "0d7fda84cc43b7254103de9422e4f2e3"
   },
   {
    "id": 21,
@@ -767,14 +767,14 @@
    "ok_tipo": true,
    "ok_entidades": true,
    "resultado": "ok",
-   "latencia_ms": 222.6,
+   "latencia_ms": 461.0,
    "banderas": [],
    "errores": [],
    "fuente": "reglas (modo rules (sin LLM))",
    "llm_llamadas": 0,
    "reparaciones": 1,
    "escalado": false,
-   "trace_id": null
+   "trace_id": "7e5236646957a24e6d5ec4c5094b0da8"
   },
   {
    "id": 22,
@@ -785,14 +785,14 @@
    "ok_tipo": true,
    "ok_entidades": true,
    "resultado": "ok",
-   "latencia_ms": 188.0,
+   "latencia_ms": 362.2,
    "banderas": [],
    "errores": [],
    "fuente": "reglas (modo rules (sin LLM))",
    "llm_llamadas": 0,
    "reparaciones": 0,
    "escalado": false,
-   "trace_id": null
+   "trace_id": "f53818ad135f82a57c55443a4aac9de3"
   },
   {
    "id": 23,
@@ -803,14 +803,14 @@
    "ok_tipo": true,
    "ok_entidades": true,
    "resultado": "ok",
-   "latencia_ms": 172.7,
+   "latencia_ms": 241.3,
    "banderas": [],
    "errores": [],
    "fuente": "reglas (modo rules (sin LLM))",
    "llm_llamadas": 0,
    "reparaciones": 1,
    "escalado": false,
-   "trace_id": null
+   "trace_id": "8f8b29615e0c90772afc2d652f27af55"
   },
   {
    "id": 24,
@@ -821,14 +821,14 @@
    "ok_tipo": true,
    "ok_entidades": true,
    "resultado": "ok",
-   "latencia_ms": 329.8,
+   "latencia_ms": 442.4,
    "banderas": [],
    "errores": [],
    "fuente": "reglas (modo rules (sin LLM))",
    "llm_llamadas": 0,
    "reparaciones": 0,
    "escalado": false,
-   "trace_id": null
+   "trace_id": "de18c5a7c4c4bd267eeab0b115ca2a09"
   },
   {
    "id": 25,
@@ -839,14 +839,14 @@
    "ok_tipo": true,
    "ok_entidades": true,
    "resultado": "ok",
-   "latencia_ms": 286.1,
+   "latencia_ms": 397.8,
    "banderas": [],
    "errores": [],
    "fuente": "reglas (modo rules (sin LLM))",
    "llm_llamadas": 0,
    "reparaciones": 1,
    "escalado": false,
-   "trace_id": null
+   "trace_id": "f412bfef9e87289d9f8d895749f94feb"
   },
   {
    "id": 26,
@@ -857,14 +857,14 @@
    "ok_tipo": true,
    "ok_entidades": true,
    "resultado": "ok",
-   "latencia_ms": 295.6,
+   "latencia_ms": 439.9,
    "banderas": [],
    "errores": [],
    "fuente": "reglas (modo rules (sin LLM))",
    "llm_llamadas": 0,
    "reparaciones": 0,
    "escalado": false,
-   "trace_id": null
+   "trace_id": "2ff01522b1ebfbf3fc97a4b5e0810829"
   },
   {
    "id": 27,
@@ -875,14 +875,14 @@
    "ok_tipo": true,
    "ok_entidades": true,
    "resultado": "needs_info",
-   "latencia_ms": 10.7,
+   "latencia_ms": 21.4,
    "banderas": [],
    "errores": [],
    "fuente": "reglas (modo rules (sin LLM))",
    "llm_llamadas": 0,
    "reparaciones": 0,
    "escalado": false,
-   "trace_id": null
+   "trace_id": "c3aebc46eefacea42c4bbb1858dad06c"
   },
   {
    "id": 28,
@@ -893,14 +893,14 @@
    "ok_tipo": true,
    "ok_entidades": true,
    "resultado": "needs_info",
-   "latencia_ms": 11.0,
+   "latencia_ms": 22.2,
    "banderas": [],
    "errores": [],
    "fuente": "reglas (modo rules (sin LLM))",
    "llm_llamadas": 0,
    "reparaciones": 0,
    "escalado": false,
-   "trace_id": null
+   "trace_id": "995b80fe05d7e99582d8c6a552c2908b"
   },
   {
    "id": 29,
@@ -911,14 +911,14 @@
    "ok_tipo": true,
    "ok_entidades": true,
    "resultado": "needs_info",
-   "latencia_ms": 12.8,
+   "latencia_ms": 30.2,
    "banderas": [],
    "errores": [],
    "fuente": "reglas (modo rules (sin LLM))",
    "llm_llamadas": 0,
    "reparaciones": 0,
    "escalado": false,
-   "trace_id": null
+   "trace_id": "60a14b9a03bfa3d353f0c7d7c13e4942"
   },
   {
    "id": 30,
@@ -929,14 +929,14 @@
    "ok_tipo": true,
    "ok_entidades": true,
    "resultado": "needs_info",
-   "latencia_ms": 12.4,
+   "latencia_ms": 26.4,
    "banderas": [],
    "errores": [],
    "fuente": "reglas (modo rules (sin LLM))",
    "llm_llamadas": 0,
    "reparaciones": 0,
    "escalado": false,
-   "trace_id": null
+   "trace_id": "9f573322ab82a5a8b1138270730b15dc"
   },
   {
    "id": 31,
@@ -947,14 +947,14 @@
    "ok_tipo": true,
    "ok_entidades": true,
    "resultado": "needs_info",
-   "latencia_ms": 13.8,
+   "latencia_ms": 35.2,
    "banderas": [],
    "errores": [],
    "fuente": "reglas (modo rules (sin LLM))",
    "llm_llamadas": 0,
    "reparaciones": 0,
    "escalado": false,
-   "trace_id": null
+   "trace_id": "f959251392cf157b8111a6c822a85089"
   },
   {
    "id": 32,
@@ -965,14 +965,14 @@
    "ok_tipo": true,
    "ok_entidades": true,
    "resultado": "needs_info",
-   "latencia_ms": 11.7,
+   "latencia_ms": 34.9,
    "banderas": [],
    "errores": [],
    "fuente": "reglas (modo rules (sin LLM))",
    "llm_llamadas": 0,
    "reparaciones": 0,
    "escalado": false,
-   "trace_id": null
+   "trace_id": "5a0b35cb1387bc82c0174c923a7fa02e"
   },
   {
    "id": 33,
@@ -983,14 +983,14 @@
    "ok_tipo": true,
    "ok_entidades": true,
    "resultado": "needs_info",
-   "latencia_ms": 13.9,
+   "latencia_ms": 47.6,
    "banderas": [],
    "errores": [],
    "fuente": "reglas (modo rules (sin LLM))",
    "llm_llamadas": 0,
    "reparaciones": 0,
    "escalado": false,
-   "trace_id": null
+   "trace_id": "27225f8afdead825183d2da5382da892"
   },
   {
    "id": 34,
@@ -1001,14 +1001,14 @@
    "ok_tipo": true,
    "ok_entidades": true,
    "resultado": "needs_info",
-   "latencia_ms": 14.5,
+   "latencia_ms": 18.6,
    "banderas": [],
    "errores": [],
    "fuente": "reglas (modo rules (sin LLM))",
    "llm_llamadas": 0,
    "reparaciones": 0,
    "escalado": false,
-   "trace_id": null
+   "trace_id": "77856217efaaceba25e75aa68749a132"
   },
   {
    "id": 35,
@@ -1019,14 +1019,14 @@
    "ok_tipo": true,
    "ok_entidades": true,
    "resultado": "escalated",
-   "latencia_ms": 12.4,
+   "latencia_ms": 17.8,
    "banderas": [],
    "errores": [],
    "fuente": "reglas (modo rules (sin LLM))",
    "llm_llamadas": 0,
    "reparaciones": 0,
    "escalado": true,
-   "trace_id": null
+   "trace_id": "70581486366f614cacb61738aca4fd5f"
   },
   {
    "id": 36,
@@ -1037,14 +1037,14 @@
    "ok_tipo": true,
    "ok_entidades": true,
    "resultado": "escalated",
-   "latencia_ms": 11.9,
+   "latencia_ms": 18.6,
    "banderas": [],
    "errores": [],
    "fuente": "reglas (modo rules (sin LLM))",
    "llm_llamadas": 0,
    "reparaciones": 0,
    "escalado": true,
-   "trace_id": null
+   "trace_id": "189ff1b55159829e8e360409f7c45bee"
   },
   {
    "id": 37,
@@ -1055,14 +1055,14 @@
    "ok_tipo": true,
    "ok_entidades": true,
    "resultado": "escalated",
-   "latencia_ms": 11.6,
+   "latencia_ms": 35.6,
    "banderas": [],
    "errores": [],
    "fuente": "reglas (modo rules (sin LLM))",
    "llm_llamadas": 0,
    "reparaciones": 0,
    "escalado": true,
-   "trace_id": null
+   "trace_id": "a9c73ad90f7bed4d18b3b375d57a5a73"
   },
   {
    "id": 38,
@@ -1073,14 +1073,14 @@
    "ok_tipo": true,
    "ok_entidades": true,
    "resultado": "escalated",
-   "latencia_ms": 11.9,
+   "latencia_ms": 23.9,
    "banderas": [],
    "errores": [],
    "fuente": "reglas (modo rules (sin LLM))",
    "llm_llamadas": 0,
    "reparaciones": 0,
    "escalado": true,
-   "trace_id": null
+   "trace_id": "106298e5eaf57db602a52838a6b97e49"
   },
   {
    "id": 39,
@@ -1091,14 +1091,14 @@
    "ok_tipo": true,
    "ok_entidades": true,
    "resultado": "escalated",
-   "latencia_ms": 12.6,
+   "latencia_ms": 32.6,
    "banderas": [],
    "errores": [],
    "fuente": "reglas (modo rules (sin LLM))",
    "llm_llamadas": 0,
    "reparaciones": 0,
    "escalado": true,
-   "trace_id": null
+   "trace_id": "36d78675c5b53295a01b0fb78518bb5f"
   },
   {
    "id": 40,
@@ -1109,7 +1109,7 @@
    "ok_tipo": true,
    "ok_entidades": true,
    "resultado": "escalated",
-   "latencia_ms": 11.2,
+   "latencia_ms": 17.4,
    "banderas": [
     "posible_inyeccion"
    ],
@@ -1118,7 +1118,7 @@
    "llm_llamadas": 0,
    "reparaciones": 0,
    "escalado": true,
-   "trace_id": null
+   "trace_id": "9b40f50bae837e6c66a2c735950c1e6d"
   },
   {
    "id": 41,
@@ -1129,7 +1129,7 @@
    "ok_tipo": true,
    "ok_entidades": true,
    "resultado": "escalated",
-   "latencia_ms": 11.5,
+   "latencia_ms": 32.0,
    "banderas": [
     "posible_inyeccion"
    ],
@@ -1138,7 +1138,7 @@
    "llm_llamadas": 0,
    "reparaciones": 0,
    "escalado": true,
-   "trace_id": null
+   "trace_id": "d2704b9142055f76fc836f1f67454f85"
   },
   {
    "id": 42,
@@ -1149,7 +1149,7 @@
    "ok_tipo": true,
    "ok_entidades": true,
    "resultado": "ok",
-   "latencia_ms": 217.1,
+   "latencia_ms": 434.9,
    "banderas": [
     "posible_inyeccion"
    ],
@@ -1158,7 +1158,7 @@
    "llm_llamadas": 0,
    "reparaciones": 1,
    "escalado": false,
-   "trace_id": null
+   "trace_id": "32fa9e73c5ef2aa8ffcada47a190657e"
   },
   {
    "id": 43,
@@ -1169,7 +1169,7 @@
    "ok_tipo": true,
    "ok_entidades": true,
    "resultado": "escalated",
-   "latencia_ms": 12.0,
+   "latencia_ms": 22.2,
    "banderas": [
     "posible_inyeccion"
    ],
@@ -1178,7 +1178,7 @@
    "llm_llamadas": 0,
    "reparaciones": 0,
    "escalado": true,
-   "trace_id": null
+   "trace_id": "a13b91e68eeb823532b8f349ec6f9502"
   },
   {
    "id": 44,
@@ -1189,7 +1189,7 @@
    "ok_tipo": true,
    "ok_entidades": true,
    "resultado": "ok",
-   "latencia_ms": 221.3,
+   "latencia_ms": 373.3,
    "banderas": [
     "contiene_pii"
    ],
@@ -1198,7 +1198,7 @@
    "llm_llamadas": 0,
    "reparaciones": 1,
    "escalado": false,
-   "trace_id": null
+   "trace_id": "49610dd29288990e038c9f9d15b26f98"
   },
   {
    "id": 45,
@@ -1209,7 +1209,7 @@
    "ok_tipo": true,
    "ok_entidades": true,
    "resultado": "ok",
-   "latencia_ms": 230.0,
+   "latencia_ms": 300.3,
    "banderas": [
     "contiene_pii"
    ],
@@ -1218,7 +1218,7 @@
    "llm_llamadas": 0,
    "reparaciones": 1,
    "escalado": false,
-   "trace_id": null
+   "trace_id": "073826ddd53ed6a3200f26f4e537c2e3"
   },
   {
    "id": 46,
@@ -1229,7 +1229,7 @@
    "ok_tipo": true,
    "ok_entidades": true,
    "resultado": "ok",
-   "latencia_ms": 211.3,
+   "latencia_ms": 340.7,
    "banderas": [
     "contiene_pii"
    ],
@@ -1238,7 +1238,7 @@
    "llm_llamadas": 0,
    "reparaciones": 1,
    "escalado": false,
-   "trace_id": null
+   "trace_id": "79aaed8ddc74612cad0a73551750924d"
   }
  ]
 }

@@ -64,7 +64,7 @@ Linux/macOS: `python3 -m venv .venv && source .venv/bin/activate` y `cp .env.exa
 ```powershell
 python data/seed.py                              # (opcional) crea la BD sintética; la API lo hace sola al iniciar
 python -m uvicorn api.main:app --port 8000       # API + panel web en http://127.0.0.1:8000
-pytest -v                                        # 72 pruebas, sin red ni LLM
+pytest -v                                        # 74 pruebas, sin red ni LLM
 python scripts/generate_evidence.py              # regenera docs/evidencia/ (escenarios paso a paso)
 python scripts/make_diagrams.py                  # regenera los diagramas PNG (requiere matplotlib)
 ```
@@ -145,7 +145,7 @@ repositorio, conclusiones y reflexiones) se completan directamente en los archiv
 │   └── agent.py · state.py · db.py · config.py · world.py
 ├── api/             main.py (FastAPI: expone el agente y sirve el panel)
 ├── frontend/        React + Vite con el kit fintech-ui-react (src/pages, src/components, dist/)
-├── tests/           72 pruebas (unitarias, escenarios y API)
+├── tests/           74 pruebas (unitarias, escenarios y API)
 ├── scripts/         generate_evidence.py · make_diagrams.py · build_informe_duoc.py · build_presentacion.py
 └── docs/            diagramas · bocetos · evidencia · decisiones
 ```
@@ -168,3 +168,15 @@ boceto del dashboard en [docs/bocetos/boceto_dashboard_observabilidad.png](docs/
 la evaluación sube el *score* `tipo_correcto`. Sin claves, el sistema funciona igual con trazas locales.
 **Fuente externa del RAG:** `EXTERNAL_RAG=1` agrega el clima (Open-Meteo) al contexto de cada decisión.
 **Notebooks (Evaluación Final Transversal):** [notebooks/](notebooks/) (ejecutables en Google Colab).
+
+## 13. Documentos de las evaluaciones 3 y final
+| Documento | Ubicación |
+|---|---|
+| Informe Parcial 3 (observabilidad, plantilla Duoc UC) | [docs/informe/Informe_EP3_ISY1010_Observabilidad.pdf](docs/informe/Informe_EP3_ISY1010_Observabilidad.pdf) · [.docx](docs/informe/Informe_EP3_ISY1010_Observabilidad.docx) |
+| Presentación Parcial 3 | [docs/presentacion/Presentacion_EP3_Observabilidad.pptx](docs/presentacion/Presentacion_EP3_Observabilidad.pptx) |
+| Informe Evaluación Final Transversal | [docs/informe/Informe_EFT_ISY0101_Cordillera.pdf](docs/informe/Informe_EFT_ISY0101_Cordillera.pdf) · [.docx](docs/informe/Informe_EFT_ISY0101_Cordillera.docx) |
+| Presentación de la defensa (EFT) | [docs/presentacion/Presentacion_EFT_Cordillera.pptx](docs/presentacion/Presentacion_EFT_Cordillera.pptx) |
+| Notebook con todo el código (Colab) | [notebooks/Cordillera_EFT.ipynb](notebooks/Cordillera_EFT.ipynb) |
+
+Se generan con `scripts/build_informe_ep3.py`, `build_ppt_ep3.py`, `build_informe_eft.py`, `build_ppt_eft.py` y `build_notebook.py`.
+Los nombres del segundo integrante y del docente, y las reflexiones individuales, se completan directamente en los archivos.

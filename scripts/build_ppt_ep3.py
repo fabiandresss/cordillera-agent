@@ -14,9 +14,9 @@ L = R["latencia"]
 
 d = Deck(ROOT / "docs" / "presentacion" / "Presentacion_EP2_Cordillera.pptx")
 d.cover("Observabilidad del agente de despacho", "Transportes Cordillera · Evaluación Parcial N°3",
-        "Integrantes: Fabián Armijo y [Nombre del segundo integrante]")
+        "Integrante: Fabián Armijo")
 d.first.notes_slide.notes_text_frame.text = (
-    "[Integrante A] Presenta el equipo y el tema: en la evaluación 2 hicimos un agente que replanifica un reparto; "
+    "Presenta el equipo y el tema: en la evaluación 2 hicimos un agente que replanifica un reparto; "
     "ahora le pusimos observabilidad para medirlo y mejorarlo con datos. Tiempo: 30 s.")
 
 W, X0 = 18288000, 1188720
@@ -141,7 +141,7 @@ d.panel(s, X0 + 8400000, 2400000, 8500000, 6800000, "Pendiente / riesgos", [
 s = d.slide("Autocrítica y límites",
             "[A] Ser transparentes: las cifras son del modo reglas, sin LLM, con datos sintéticos y una muestra chica. "
             "Langfuse se usó instalado en el PC (Docker), no en Langfuse Cloud. "
-            "Conclusiones y reflexiones personales: cada integrante las dice con sus palabras. 1 min.")
+            "Conclusiones y reflexiones personales: las digo con mis palabras. 1 min.")
 d.panel(s, X0, 2400000, 8100000, 6800000, "Límites de la medición", [
     "Datos sintéticos y 60 eventos en total.", "Modo reglas: no se midió un LLM real.",
     "Consistencia de 100 % es de un sistema determinista.", "El conjunto de desarrollo se usó para corregir."], size=28)

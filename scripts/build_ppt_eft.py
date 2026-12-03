@@ -15,7 +15,7 @@ X0 = 1188720
 
 d = Deck(ROOT / "docs" / "presentacion" / "Presentacion_EP2_Cordillera.pptx")
 d.cover("Agente de despacho y rutas", "Transportes Cordillera · Evaluación Final Transversal",
-        "Defensa individual · [Nombre del estudiante]", "Docente: [Nombre del docente]")
+        "Defensa individual · Fabián Armijo", "Docente: [Nombre del docente]")
 d.first.notes_slide.notes_text_frame.text = (
     "Reunión ejecutiva: me presento ante la dirección de la empresa. Tengo 10 minutos: caso y solución (2), demostración y arquitectura (3), "
     "observabilidad, mejoras y ética (3), decisiones y preguntas (2).")

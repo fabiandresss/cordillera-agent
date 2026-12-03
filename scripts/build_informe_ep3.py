@@ -117,18 +117,17 @@ def body(doc):
         "(minimización y finalidad de los datos). Pendiente para producción: cifrar los datos en reposo y definir cuánto tiempo se guardan las trazas.", align="j")
 
     w.h1("Conclusiones y reflexiones individuales")
-    w.p("Conclusión del equipo (resultados): la observabilidad permitió encontrar un cuello de botella que no se veía a simple "
+    w.p("Conclusión (resultados): la observabilidad permitió encontrar un cuello de botella que no se veía a simple "
         "vista y dos errores de clasificación; la validación con eventos nuevos mostró que la cifra de 100 % no se debe interpretar "
         "como generalizable. Limitaciones: datos sintéticos, 60 eventos y modo reglas sin LLM.", align="j")
-    w.p("[Reflexión personal de Fabián Armijo: escribirla cada integrante con sus propias palabras y sin apoyo de IA, "
+    w.p("[Reflexión personal de Fabián Armijo: escribirla con mis propias palabras y sin apoyo de IA, "
         "explicando qué aprendió y qué parte del proyecto hizo.]", italic=True)
-    w.p("[Reflexión personal del segundo integrante: ídem.]", italic=True)
 
     w.h1("Declaración de uso de inteligencia artificial")
     w.p("Se usó Claude Code (modelo Claude Sonnet 5.5, de Anthropic) como apoyo para escribir y revisar código (instrumentación, script de "
         "evaluación, dashboard, pruebas), generar gráficos y el borrador de este informe y de la presentación. Los resultados "
-        "numéricos salen de las ejecuciones del script y fueron revisados por el equipo. Las reflexiones individuales y las "
-        "conclusiones personales deben ser redactadas por cada integrante sin IA, según las instrucciones de la evaluación.", align="j")
+        "numéricos salen de las ejecuciones del script y fueron revisados por el autor. Las reflexiones individuales y las "
+        "conclusiones personales deben ser redactadas por el autor sin IA, según las instrucciones de la evaluación.", align="j")
 
     w.h1("Referencias")
     for ref in [
@@ -152,6 +151,7 @@ def build(pages):
     set_text(doc.paragraphs[7], "Transportes Cordillera · Evaluación Parcial N°3")
     set_text(doc.paragraphs[17], "ISY1010 · Ingeniería de Soluciones con IA")
     set_text(doc.paragraphs[19], "Diciembre 3, 2026")
+    set_text(doc.paragraphs[22], "")
     hp = doc.sections[0].header.paragraphs
     set_text(hp[0], "Informe de proyecto: Observabilidad del agente de despacho y rutas")
     set_text(hp[1], "ISY1010 Ingeniería de Soluciones con IA")

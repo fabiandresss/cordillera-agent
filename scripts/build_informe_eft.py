@@ -79,7 +79,7 @@ def body(doc):
              ["Planificador determinista y validador", "Garantiza capacidad, ventanas y turnos", "Un LLM no calcula rutas de forma fiable"],
              ["LangGraph con estado persistente", "Flujos con ramas, reintentos y memoria por jornada", "Sin estado el agente olvida entre eventos"],
              ["ChromaDB + SQLite locales", "Gratis, sin servidores; trazabilidad en archivos", "No escala a muchas bodegas"],
-             ["Groq / Ollama intercambiables", "Costo cero; el equipo no tiene GPU", "Dependencia de un proveedor"]], [4.6, 6.0, 5.9])
+             ["Groq / Ollama intercambiables", "Costo cero; no hay GPU disponible", "Dependencia de un proveedor"]], [4.6, 6.0, 5.9])
 
     w.h1("3. Desarrollo del agente funcional")
     w.h2("3.1 Herramientas de consulta, escritura y razonamiento")
@@ -121,14 +121,13 @@ def body(doc):
         "prioridad VIP, cifrado en reposo, retención de trazas y revisión legal con datos reales.", align="j")
 
     w.h1("5. Conclusiones y reflexiones individuales")
-    w.p("Conclusión del equipo (resultados): el diseño híbrido (reglas + LLM + planificador determinista) cumple el caso y la observabilidad "
+    w.p("Conclusión (resultados): el diseño híbrido (reglas + LLM + planificador determinista) cumple el caso y la observabilidad "
         "permitió corregir un cuello de botella y errores concretos. Limitaciones: datos sintéticos, 60 eventos, medición en modo reglas.", align="j")
     w.p("[Reflexión individual de Fabián Armijo: redactarla sin apoyo de IA (aprendizaje y contribución).]", italic=True)
-    w.p("[Reflexión individual del segundo integrante: ídem.]", italic=True)
     w.h1("Declaración de uso de inteligencia artificial")
     w.p("Se usó Claude Code (Claude Sonnet 5.5, Anthropic) como apoyo para escribir y revisar código, pruebas, gráficos, el notebook y el "
-        "borrador de este informe y de la presentación; el equipo debe revisar y validar el contenido. Las reflexiones individuales y las "
-        "conclusiones personales deben ser redactadas por cada integrante sin IA.", align="j")
+        "borrador de este informe y de la presentación; el autor debe revisar y validar el contenido. Las reflexiones individuales y las "
+        "conclusiones personales deben ser redactadas por el autor sin IA.", align="j")
     w.h1("Referencias")
     for ref in [
         "Chase, H. (2022). LangChain [Software]. LangChain, Inc. https://github.com/langchain-ai/langchain",
@@ -152,6 +151,7 @@ def build(pages):
     set_text(doc.paragraphs[6], "Agente de despacho y rutas con LLM, RAG y observabilidad")
     set_text(doc.paragraphs[7], "Transportes Cordillera · Evaluación Final Transversal")
     set_text(doc.paragraphs[19], "Diciembre 3, 2026")
+    set_text(doc.paragraphs[22], "")
     hp = doc.sections[0].header.paragraphs
     set_text(hp[0], "Informe de proyecto: Agente de despacho y rutas (versión final)")
     set_text(hp[2], "Duoc UC · Evaluación Final Transversal")

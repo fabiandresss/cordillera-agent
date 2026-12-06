@@ -149,36 +149,3 @@ repositorio, conclusiones y reflexiones) se completan directamente en los archiv
 ├── scripts/         generate_evidence.py · make_diagrams.py · build_informe_duoc.py · build_presentacion.py
 └── docs/            diagramas · bocetos · evidencia · decisiones
 ```
-
-## 12. Observabilidad, trazabilidad y Langfuse (Evaluación Parcial 3)
-Cada evento deja una traza (latencia por nodo, resultado, errores, RAM/CPU, banderas de seguridad) en
-`outputs/observability/traces.jsonl`. El dashboard está en **http://127.0.0.1:8000/observabilidad** (con la API arriba).
-
-```powershell
-python scripts/evaluar_observabilidad.py                       # 46 eventos + validación + consistencia + jornada larga
-python scripts/evaluar_observabilidad.py --proveedor groq --etiqueta groq   # con LLM (requiere GROQ_API_KEY)
-pytest -v                                                      # incluye pruebas de observabilidad y seguridad
-```
-Resultados y gráficos en [docs/observabilidad/](docs/observabilidad/) · análisis en [docs/observabilidad.md](docs/observabilidad.md) ·
-protocolos de seguridad y ética en [docs/seguridad_etica.md](docs/seguridad_etica.md) · prompts en [docs/prompts.md](docs/prompts.md) ·
-boceto del dashboard en [docs/bocetos/boceto_dashboard_observabilidad.png](docs/bocetos/boceto_dashboard_observabilidad.png).
-
-**Langfuse local (Docker):** bajar el `docker-compose.yml` oficial de https://github.com/langfuse/langfuse, definir `LANGFUSE_INIT_*` (proyecto, claves y usuario de prueba) en su `.env` y ejecutar `docker compose up -d`; luego usar `LANGFUSE_HOST=http://localhost:3000`. Así se corrió la evaluación (135 trazas de grafo).
-
-**Langfuse en la nube (opcional):** crea un proyecto gratuito en https://cloud.langfuse.com, copia las claves a `.env`
-(`LANGFUSE_PUBLIC_KEY`, `LANGFUSE_SECRET_KEY`, `LANGFUSE_HOST`) y reinicia. Cada ejecución del grafo aparece como traza y
-la evaluación sube el *score* `tipo_correcto`. Sin claves, el sistema funciona igual con trazas locales.
-**Fuente externa del RAG:** `EXTERNAL_RAG=1` agrega el clima (Open-Meteo) al contexto de cada decisión.
-**Notebooks (Evaluación Final Transversal):** [notebooks/](notebooks/) (ejecutables en Google Colab).
-
-## 13. Documentos de las evaluaciones 3 y final
-| Documento | Ubicación |
-|---|---|
-| Informe Parcial 3 (observabilidad, plantilla Duoc UC) | [docs/informe/Informe_EP3_ISY1010_Observabilidad.pdf](docs/informe/Informe_EP3_ISY1010_Observabilidad.pdf) · [.docx](docs/informe/Informe_EP3_ISY1010_Observabilidad.docx) |
-| Presentación Parcial 3 | [docs/presentacion/Presentacion_EP3_Observabilidad.pptx](docs/presentacion/Presentacion_EP3_Observabilidad.pptx) |
-| Informe Evaluación Final Transversal | [docs/informe/Informe_EFT_ISY0101_Cordillera.pdf](docs/informe/Informe_EFT_ISY0101_Cordillera.pdf) · [.docx](docs/informe/Informe_EFT_ISY0101_Cordillera.docx) |
-| Presentación de la defensa (EFT) | [docs/presentacion/Presentacion_EFT_Cordillera.pptx](docs/presentacion/Presentacion_EFT_Cordillera.pptx) |
-| Notebook con todo el código (Colab) | [notebooks/Cordillera_EFT.ipynb](notebooks/Cordillera_EFT.ipynb) |
-
-Se generan con `scripts/build_informe_ep3.py`, `build_ppt_ep3.py`, `build_informe_eft.py`, `build_ppt_eft.py` y `build_notebook.py`.
-Los nombres del segundo integrante y del docente, y las reflexiones individuales, se completan directamente en los archivos.
